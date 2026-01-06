@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Free Quote | Premium Services</title>
+    <meta name="description" content="Get a free quote for our professional cleaning, maintenance, and janitorial services. Contact us today!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-hue: 207;
+            --primary-sat: 75%;
+            --primary-light: 50%;
+            --primary-color: hsl(var(--primary-hue), var(--primary-sat), var(--primary-light));
+            --primary-dark: hsl(var(--primary-hue), var(--primary-sat), 40%);
+            --primary-light-bg: hsl(var(--primary-hue), 60%, 97%);
+
+            --text-dark: hsl(215, 30%, 20%);
+            --text-muted: hsl(215, 15%, 55%);
+            --border-color: hsl(215, 25%, 88%);
+            --bg-white: #ffffff;
+            --bg-light: hsl(210, 40%, 98%);
+
+            --radius: 8px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.25s ease;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .form-container {
+            background: var(--bg-white);
+            border-radius: calc(var(--radius) * 2);
+            box-shadow: var(--shadow-md);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px hsl(var(--primary-hue), 70%, 92%);
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236b7280' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-group select option[value=""] {
+            color: var(--text-muted);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px hsla(var(--primary-hue), 70%, 45%, 0.35);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px hsla(var(--primary-hue), 70%, 40%, 0.45);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Honeypot field - invisible to users */
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            opacity: 0;
+            height: 0;
+            width: 0;
+        }
+
+        /* Form messages */
+        .form-message {
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-message.success {
+            display: block;
+            background: hsl(140, 60%, 94%);
+            color: hsl(140, 50%, 30%);
+            border: 1px solid hsl(140, 50%, 80%);
+        }
+
+        .form-message.error {
+            display: block;
+            background: hsl(0, 70%, 95%);
+            color: hsl(0, 60%, 40%);
+            border: 1px solid hsl(0, 50%, 85%);
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 1rem;
+            }
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <header class="form-header">
+            <h1>Request a Free Quote</h1>
+        </header>
+
+        <?php if (isset($_GET['status'])): ?>
+            <?php if ($_GET['status'] === 'success'): ?>
+                <div class="form-message success">
+                    Thank you! Your enquiry has been submitted successfully. We'll be in touch soon.
+                </div>
+            <?php elseif ($_GET['status'] === 'error'): ?>
+                <div class="form-message error">
+                    <?php echo htmlspecialchars($_GET['message'] ?? 'Something went wrong. Please try again.'); ?>
+                </div>
+            <?php endif; ?>
+        <?php endif; ?>
+
+        <form action="submit.php" method="POST" id="quoteForm" novalidate>
+            <!-- Honeypot field for spam protection -->
+            <div class="hp-field">
+                <label for="website">Website</label>
+                <input type="text" name="website" id="website" autocomplete="off" tabindex="-1">
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="name" id="name" placeholder="Your Name" required pattern="[A-Za-z\s\-']{2,100}">
+            </div>
+
+            <div class="form-group">
+                <input type="email" name="email" id="email" placeholder="Your Email" required>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" name="phone" id="phone" placeholder="Your Phone" required pattern="[\d\s\+\-\(\)]{7,20}">
+            </div>
+
+            <div class="form-group">
+                <select name="service" id="service" required>
+                    <option value="">Select Service Required</option>
+                    <option value="Health & Social Care Cleaning">Health & Social Care Cleaning</option>
+                    <option value="Residential Cleaning">Residential Cleaning & Home Care</option>
+                    <option value="Commercial Office Cleaning">Commercial, Office & Care Facility Cleaning</option>
+                    <option value="Janitorial Services">Janitorial Services</option>
+                    <option value="Light Maintenance">Light Maintenance & Handyman Services</option>
+                    <option value="Minor Repairs">Minor Repairs & Fixtures</option>
+                    <option value="Waste Management">Waste & Consumables Management</option>
+                    <option value="Multiple Services">Multiple Services</option>
+                    <option value="Other">Other (please specify in message)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <textarea name="message" id="message" placeholder="Tell us about your facility requirements" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Enquiry</button>
+        </form>
+    </div>
+
+    <script>
+        // Enhanced client-side validation feedback
+        const form = document.getElementById('quoteForm');
+        const inputs = form.querySelectorAll('input, select, textarea');
+
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                validateField(this);
+            });
+
+            input.addEventListener('input', function() {
+                if (this.classList.contains('invalid')) {
+                    validateField(this);
+                }
+            });
+        });
+
+        function validateField(field) {
+            if (!field.checkValidity()) {
+                field.style.borderColor = 'hsl(0, 65%, 55%)';
+                field.classList.add('invalid');
+            } else {
+                field.style.borderColor = '';
+                field.classList.remove('invalid');
+            }
+        }
+
+        form.addEventListener('submit', function(e) {
+            let isValid = true;
+            inputs.forEach(input => {
+                if (!input.checkValidity()) {
+                    validateField(input);
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+                // Focus first invalid field
+                const firstInvalid = form.querySelector('.invalid');
+                if (firstInvalid) firstInvalid.focus();
+            }
+        });
+    </script>
+</body>
+</html>

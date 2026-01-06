@@ -1,0 +1,12 @@
+# Ignore environment files with credentials
+.env
+
+# Ignore log files
+*.log
+submissions.log
+
+# Ignore IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
