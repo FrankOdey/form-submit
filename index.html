@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request a Free Quote | Premium Services</title>
-    <meta name="description" content="Get a free quote for our professional cleaning, maintenance, and janitorial services. Contact us today!">
+    <title>Request a Free Quotes | Premium Services</title>
+    <meta name="description"
+        content="Get a free quote for our professional cleaning, maintenance, and janitorial services. Contact us today!">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +31,9 @@
             --transition: all 0.25s ease;
         }
 
-        *, *::before, *::after {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -62,6 +66,7 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -196,12 +201,14 @@
             body {
                 padding: 1rem;
             }
+
             .form-container {
                 padding: 1.5rem;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="form-container">
         <header class="form-header">
@@ -209,15 +216,15 @@
         </header>
 
         <?php if (isset($_GET['status'])): ?>
-            <?php if ($_GET['status'] === 'success'): ?>
-                <div class="form-message success">
-                    Thank you! Your enquiry has been submitted successfully. We'll be in touch soon.
-                </div>
-            <?php elseif ($_GET['status'] === 'error'): ?>
-                <div class="form-message error">
-                    <?php echo htmlspecialchars($_GET['message'] ?? 'Something went wrong. Please try again.'); ?>
-                </div>
-            <?php endif; ?>
+        <?php if ($_GET['status'] === 'success'): ?>
+        <div class="form-message success">
+            Thank you! Your enquiry has been submitted successfully. We'll be in touch soon.
+        </div>
+        <?php elseif ($_GET['status'] === 'error'): ?>
+        <div class="form-message error">
+            <?php echo htmlspecialchars($_GET['message'] ?? 'Something went wrong. Please try again.'); ?>
+        </div>
+        <?php endif; ?>
         <?php endif; ?>
 
         <form action="submit.php" method="POST" id="quoteForm" novalidate>
@@ -228,7 +235,8 @@
             </div>
 
             <div class="form-group">
-                <input type="text" name="name" id="name" placeholder="Your Name" required pattern="[A-Za-z\s\-']{2,100}">
+                <input type="text" name="name" id="name" placeholder="Your Name" required
+                    pattern="[A-Za-z\s\-']{2,100}">
             </div>
 
             <div class="form-group">
@@ -236,7 +244,8 @@
             </div>
 
             <div class="form-group">
-                <input type="tel" name="phone" id="phone" placeholder="Your Phone" required pattern="[\d\s\+\-\(\)]{7,20}">
+                <input type="tel" name="phone" id="phone" placeholder="Your Phone" required
+                    pattern="[\d\s\+\-\(\)]{7,20}">
             </div>
 
             <div class="form-group">
@@ -255,7 +264,8 @@
             </div>
 
             <div class="form-group">
-                <textarea name="message" id="message" placeholder="Tell us about your facility requirements" rows="4" required></textarea>
+                <textarea name="message" id="message" placeholder="Tell us about your facility requirements" rows="4"
+                    required></textarea>
             </div>
 
             <button type="submit" class="submit-btn">Submit Enquiry</button>
@@ -268,11 +278,11 @@
         const inputs = form.querySelectorAll('input, select, textarea');
 
         inputs.forEach(input => {
-            input.addEventListener('blur', function() {
+            input.addEventListener('blur', function () {
                 validateField(this);
             });
 
-            input.addEventListener('input', function() {
+            input.addEventListener('input', function () {
                 if (this.classList.contains('invalid')) {
                     validateField(this);
                 }
@@ -289,7 +299,7 @@
             }
         }
 
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', function (e) {
             let isValid = true;
             inputs.forEach(input => {
                 if (!input.checkValidity()) {
@@ -307,4 +317,5 @@
         });
     </script>
 </body>
+
 </html>
